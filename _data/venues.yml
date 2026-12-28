@@ -1,6 +1,13 @@
-# Links on the labels next to papers, matched by abbr in papers.bib and talks.yml
+# Colour and link of the tags next to papers and talks, matched by abbr in
+# papers.bib and talks.yml. The colours are defined at the top of _sass/_site.scss:
+#   var(--rose) preprint, var(--violet) journal, var(--amber) conference talk
+"arXiv":
+  color: var(--rose)
+  url: https://arxiv.org
+
 "JHEP":
+  color: var(--violet)
   url: https://link.springer.com/journal/13130
 
-"arXiv":
-  url: https://arxiv.org
+"Pheno":
+  color: var(--amber)

@@ -19,7 +19,7 @@ nav_order: 2
 <div class="row">
 <div class="col col-sm-2 abbr">
 {% if talk.abbr %}{% assign venue = site.data.venues[talk.abbr] %}
-<abbr class="badge rounded w-100">{% if venue.url %}<a href="{{ venue.url }}">{{ talk.abbr }}</a>{% else %}{{ talk.abbr }}{% endif %}</abbr>
+<abbr class="badge rounded w-100"{% if venue.color %} style="background-color:{{ venue.color }}"{% endif %}>{% if venue.url %}<a href="{{ venue.url }}">{{ talk.abbr }}</a>{% else %}{{ talk.abbr }}{% endif %}</abbr>
 {% endif %}
 </div>
 <div class="col-sm-8">

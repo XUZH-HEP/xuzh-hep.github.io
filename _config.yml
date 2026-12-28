@@ -6,11 +6,12 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Zhaohui
 middle_name:
 last_name: Xu
+short_name: Z.X. # your name in author lists; delete this line to show it in full
 contact_note:
 description: Zhaohui Xu, graduate student at the University of Maryland working on cosmology, particle physics and quantum field theory.
 footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  Released under the <a href="https://github.com/XUZH-HEP/xuzh-hep.github.io/blob/main/LICENSE" target="_blank">MIT License</a>.
+  Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and the <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a> theme, also MIT licensed.
 keywords: Zhaohui Xu, high-energy physics, cosmology, quantum field theory, cosmological collider # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -386,6 +387,7 @@ filtered_bibtex_keywords:
     hal,
     html,
     inspirehep_id,
+    pagetitle,
     pdf,
     pmid,
     poster,
@@ -524,7 +526,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css2?family=Material+Icons&family=Saira:ital,wdth,wght@0,75..125,200..800;1,75..125,200..800&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Material+Icons&family=Saira:wdth,wght@75..125,200..800&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap"
   highlightjs:
     integrity:
       css:

@@ -3,6 +3,20 @@
 :root {
   --rail: clamp(272px, 25vw, 380px); // sidebar width
   --ember: #f0a45c; // warm accent
+  // Fonts, and how thick the text is. Light text on a dark page looks bolder
+  // than it is, so the dark theme uses thinner strokes.
+  --font-head: "Saira", system-ui, sans-serif;
+  --font-text: "Red Hat Text", system-ui, sans-serif;
+  --weight-text: 380;
+  --weight-title: 450; // titles of papers and talks
+  --weight-strong: 480; // own name and buttons in the lists
+
+  // Colours of the gas clouds in the sky. Tags put white text on them.
+  --rose: #a63d5e;
+  --violet: #5c4aa3;
+  --amber: #85560f;
+  --author: #5a4ea3; // author lines
+  --author-me: #35277f; // own name in them
   --global-bg-color: #dce1e9; // dim, to sit well beside the night sky
   --global-card-bg-color: #e8ecf2;
   --global-code-bg-color: #cdd5e0;
@@ -26,6 +40,14 @@
 
 html[data-theme="dark"] {
   @include night;
+  --weight-text: 320;
+  --weight-title: 400;
+  --weight-strong: 430;
+  --rose: #b84a6d;
+  --violet: #6c5abc;
+  --amber: #946220;
+  --author: #aaa3e6;
+  --author-me: #d9d5ff;
 }
 
 /* Smooth change between pages; the sidebar stays put. */
@@ -34,9 +56,9 @@ html[data-theme="dark"] {
 }
 
 body {
-  font-family: "Saira", system-ui, sans-serif;
+  font-family: var(--font-text);
   font-size: 17px;
-  font-weight: 400;
+  font-weight: var(--weight-text);
   line-height: 1.65;
   padding: 0;
 }
@@ -45,6 +67,7 @@ body {
 .rail {
   @include night; // always dark, whatever the page's theme
   color: #fff;
+  font-weight: 400;
   text-shadow: 0 0 4px #040814, 0 0 10px #040814; // keeps stars from touching the text
   position: fixed;
   inset: 0 auto 0 0;
@@ -116,6 +139,7 @@ body {
 }
 
 .rail-name {
+  font-family: var(--font-head);
   font-size: clamp(25px, 2.1vw, 30px);
   font-stretch: 125%;
   font-weight: 300;
@@ -238,6 +262,7 @@ footer.sticky-bottom {
   border: 0;
   padding: 24px 0 40px;
   font-size: 13px;
+  font-weight: 400;
 
   .container,
   .container a {
@@ -248,6 +273,7 @@ footer.sticky-bottom {
 
 h1.post-title,
 .header-bar h1 {
+  font-family: var(--font-head);
   font-size: 40px;
   font-stretch: 125%;
   font-weight: 300;
@@ -257,11 +283,40 @@ h1.post-title,
 
 .post h2,
 .post h3 {
+  font-family: var(--font-head);
   font-size: 24px;
   font-stretch: 112%;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.3;
   margin: 56px 0 8px;
+}
+
+// A short stretch of sky colours starts the line under each section.
+.post h2 {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    z-index: 1;
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--global-theme-color), var(--violet), var(--rose));
+  }
+}
+
+.post h2:not(.bibliography, :has(+ .publications)) {
+  margin-bottom: 22px;
+}
+
+.post h2:has(+ .publications)::after {
+  bottom: -18px; // on the line above the first paper
+}
+
+.post .publications h2.bibliography::after {
+  bottom: -2px;
 }
 
 .post h3 {
@@ -308,6 +363,7 @@ h1.post-title,
 }
 
 table th {
+  font-weight: var(--weight-strong) !important;
   white-space: nowrap;
   color: var(--global-text-color);
 }
@@ -355,7 +411,7 @@ blockquote {
 
   ol.bibliography > li {
     margin: 0;
-    padding: 20px 0 18px;
+    padding: 24px 0 22px;
     border-top: 1px solid var(--global-divider-color);
   }
 
@@ -376,44 +432,47 @@ blockquote {
     }
 
     .abbr {
-      flex: 0 0 72px;
-      max-width: 72px;
+      flex: 0 0 76px;
+      max-width: 76px;
       margin: 0;
+      padding-right: 18px;
       text-align: left;
 
       abbr {
-        width: auto !important;
-        text-align: left;
+        display: block;
+        text-align: center;
         padding: 0;
-        margin: 0;
-        background: none !important;
-        color: var(--global-text-color-light) !important;
-        font-size: 14px;
-        font-weight: 600;
-        line-height: 1.5rem;
+        margin: 1px 0 0;
+        background-color: #47556a; // for venues without a colour in _data/venues.yml
+        color: #fff !important;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 23px;
         text-decoration: none;
 
         a {
+          display: block;
           color: inherit;
-
-          &:hover {
-            color: var(--global-theme-color);
-          }
         }
       }
     }
 
     .title {
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 19px;
+      font-weight: var(--weight-title);
       line-height: 1.4;
-      text-wrap: balance;
+      margin-bottom: 2px;
+      text-wrap: pretty;
     }
 
     .author {
+      color: var(--author);
+
       > em {
         border: 0;
-        font-weight: 600;
+        color: var(--author-me);
+        font-style: italic;
+        font-weight: var(--weight-strong);
       }
 
       a {
@@ -432,7 +491,7 @@ blockquote {
       color: var(--global-text-color-light);
     }
 
-    .periodical a:hover {
+    .periodical a {
       color: var(--global-theme-color);
     }
 
@@ -442,7 +501,7 @@ blockquote {
       margin: 0 20px 0 0;
       padding: 4px 0;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: var(--weight-strong);
       line-height: 1.4;
       text-transform: none;
       color: var(--global-theme-color);
@@ -578,7 +637,9 @@ blockquote {
   }
 
   .publications ol.bibliography li .abbr {
-    max-width: none;
+    max-width: 58px;
+    padding-right: 0;
+    margin-bottom: 6px;
   }
 }
 

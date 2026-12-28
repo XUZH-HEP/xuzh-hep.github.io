@@ -13,6 +13,7 @@ This is my personal website, built with [al-folio](https://github.com/alshedivat
 | CV | save it as `assets/pdf/cv.pdf`, then delete the `published: false` line in `_pages/cv.md` |
 | Email and profile links | `_data/socials.yml` |
 | Co-author links | `_data/coauthors.yml` |
+| Your name in author lists ("Z.X.") | `short_name` in `_config.yml` |
 | Site-wide settings | `_config.yml` |
 
 ## Writing a blog post
@@ -41,7 +42,8 @@ The sidebar keeps its night colours in both themes (the `night` mixin in `_sass/
 | To change | Edit |
 | --- | --- |
 | Colours, font sizes, spacing | `_sass/_site.scss` (colours are at the top) |
-| Font | `google_fonts` in `_config.yml` and `font-family` in `_sass/_site.scss` |
+| Colour of the tags (arXiv, JHEP, Pheno) | `_data/venues.yml` |
+| Fonts and their thickness | `--font-…` and `--weight-…` at the top of `_sass/_site.scss`; a new font also goes in `google_fonts` in `_config.yml` |
 | Speed of the animation | `SECONDS_PER_CYCLE` in `assets/js/bulk.js` |
 | Still images, for reduced motion or no WebGL | run `saveStills()` in the browser console, then move the two files to `assets/bulk` |
 | Sidebar and home page structure | `_includes/header.liquid`, `_layouts/home.liquid` |
@@ -60,4 +62,4 @@ Then open http://localhost:4000. The page rebuilds when you save a file; changes
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site into the `gh-pages` branch. INSPIRE citation counts are updated on each build.
 
-The template is MIT licensed; see `LICENSE-al-folio`.
+The site is released under the MIT License (`LICENSE`). It is built on the al-folio template, which is also MIT licensed (`LICENSE-al-folio`).

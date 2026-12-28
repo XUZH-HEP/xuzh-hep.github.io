@@ -2,7 +2,7 @@
 # abbr: the label on the left; a link for it can be added in _data/venues.yml.
 # slides: a file under assets/ or a full link. event_url and arxiv are optional.
 
-- title: The Extra-dimensional Origins of the Chemical Potential at the Cosmological Collider
+- title: The extra-dimensional origins of the chemical potential at the cosmological collider
   abbr: Pheno
   event: Phenomenology 2026 Symposium
   location: University of Pittsburgh
@@ -12,7 +12,7 @@
   event_url: https://indico.global/event/16413/contributions/153815/
   arxiv: "2608.00158"
 
-- title: The One-loop Scalar Chemical Potential at the Cosmological Collider
+- title: The one-loop scalar chemical potential at the cosmological collider
   abbr: Pheno
   event: Phenomenology 2025 Symposium
   location: University of Pittsburgh

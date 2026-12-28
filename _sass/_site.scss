@@ -3,13 +3,13 @@
 :root {
   --rail: clamp(272px, 25vw, 380px); // sidebar width
   --ember: #f0a45c; // warm accent
-  // Fonts, and how thick the text is. Light text on a dark page looks bolder
-  // than it is, so the dark theme uses thinner strokes.
+  // Fonts, and how thick the text is. Both themes share these: thicker letters are
+  // also wider, so the text would move when the theme changes.
   --font-head: "Saira", system-ui, sans-serif;
   --font-text: "Red Hat Text", system-ui, sans-serif;
-  --weight-text: 380;
-  --weight-title: 450; // titles of papers and talks
-  --weight-strong: 480; // own name and buttons in the lists
+  --weight-text: 350;
+  --weight-title: 425; // titles of papers and talks
+  --weight-strong: 455; // own name and buttons in the lists
 
   // Colours of the gas clouds in the sky. Tags put white text on them.
   --rose: #a63d5e;
@@ -41,9 +41,6 @@
 
 html[data-theme="dark"] {
   @include night;
-  --weight-text: 320;
-  --weight-title: 400;
-  --weight-strong: 430;
   --rose: #b84a6d;
   --violet: #6c5abc;
   --amber: #946220;
@@ -161,6 +158,10 @@ body {
   gap: 2px;
   margin: 40px 0;
 
+  @media (max-height: 700px) {
+    margin: 24px 0; // the sidebar fits on low screens
+  }
+
   a {
     position: relative;
     padding: 6px 0;
@@ -237,6 +238,11 @@ body {
   a:hover i,
   button:hover i {
     color: var(--ember);
+  }
+
+  // As wide as the sun and the moon, so the next button stays in place
+  .fa-half-sun-moon {
+    width: 1.25em;
   }
 
   .fa-half-sun-moon::before,
@@ -455,6 +461,11 @@ html .highlight {
   .s {
     color: var(--global-text-color);
   }
+}
+
+// The two themes make different words bold, which would move the code.
+.highlight code span[class] {
+  font-weight: inherit;
 }
 
 blockquote {

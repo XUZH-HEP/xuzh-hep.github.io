@@ -35,7 +35,9 @@ This is my personal website, built with [al-folio](https://github.com/alshedivat
 
 ## The design
 
-The sidebar is a starry sky in curved space. It uses the upper half-plane model of hyperbolic space, with the conformal boundary along the edge that touches the page. The lines are the {5,4} pentagon tiling of the holographic pentagon code. The coloured gas is a sum of scale-invariant modes (1 + kz) exp(-kz) cos(kx + phase). Everything moves by a dilation: wavelengths stretch, the stars are carried apart, and new short modes appear at the boundary.
+The sidebar is a starry sky in curved space. It uses the upper half-plane model of hyperbolic space, with the conformal boundary along the edge that touches the page. The arcs are geodesics that cut the space into right-angled pentagons, as in the {5,4} tiling of the holographic pentagon code, but random and slowly fluctuating ones. All crossings stay at right angles. The coloured gas is a sum of scale-invariant modes (1 + kz) exp(-kz) cos(kx + phase). Everything moves by a dilation: wavelengths stretch, the stars are carried apart, old arcs are inflated away, and new short modes and small arcs appear at the boundary.
+
+The animation is light: it runs in a background thread where the browser allows it, the gas is drawn once a second and the arcs are computed twice a second, and the graphics chip moves both in between. Nothing is drawn while the artwork is out of view or paused, or on a device that cannot keep up.
 
 The sidebar keeps its night colours in both themes (the `night` mixin in `_sass/_site.scss`).
 
@@ -44,7 +46,7 @@ The sidebar keeps its night colours in both themes (the `night` mixin in `_sass/
 | Colours, font sizes, spacing | `_sass/_site.scss` (colours are at the top) |
 | Colour of the tags (arXiv, JHEP, Pheno) | `_data/venues.yml` |
 | Fonts and their thickness | `--font-…` and `--weight-…` at the top of `_sass/_site.scss`; a new font also goes in `google_fonts` in `_config.yml` |
-| Speed of the animation | `SECONDS_PER_CYCLE` in `assets/js/bulk.js` |
+| Animation | in `assets/js/bulk.js`: `SECONDS_PER_EFOLD` for the speed, `SPREAD` for how irregular the grid is, `WOBBLE` for how much it fluctuates (together at most 1), `CAP` for the largest distortion |
 | Still images, for reduced motion or no WebGL | run `saveStills()` in the browser console, then move the two files to `assets/bulk` |
 | Sidebar and home page structure | `_includes/header.liquid`, `_layouts/home.liquid` |
 

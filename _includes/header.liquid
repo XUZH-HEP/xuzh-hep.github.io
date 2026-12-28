@@ -39,7 +39,9 @@
       </button>
     {% endif %}
     <button id="bulk-toggle" type="button" hidden aria-label="Pause the background" title="Pause the background"><i class="fa-solid fa-pause"></i></button>
-    <div class="rail-social">{% social_links %}</div>
+    {% comment %} The plugin labels the icons "Scholar userid" and so on. {% endcomment %}
+    {% capture profiles %}{% social_links %}{% endcapture %}
+    <div class="rail-social">{{ profiles | replace: 'Scholar userid', 'Google Scholar' | replace: 'Inspirehep id', 'INSPIRE' | replace: 'Orcid id', 'ORCID' | replace: 'Github username', 'GitHub' }}</div>
   </div>
   <script src="{{ '/assets/js/bulk.js' | relative_url | bust_file_cache }}"></script>
 </header>

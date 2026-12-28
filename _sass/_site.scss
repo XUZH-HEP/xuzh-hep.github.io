@@ -221,8 +221,12 @@ body {
     line-height: 1;
   }
 
+  // Profiles have their own row, and join the buttons on small screens
   .rail-social {
-    display: contents;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    width: 100%;
   }
 
   #light-toggle {
@@ -674,6 +678,10 @@ blockquote {
     a[aria-current] {
       padding-left: 19px;
     }
+  }
+
+  .rail-tools .rail-social {
+    display: contents;
   }
 
   .container[role="main"],

@@ -6,7 +6,7 @@ This is my personal website, built with [al-folio](https://github.com/alshedivat
 
 | To change | Edit |
 | --- | --- |
-| Bio | `_pages/about.md` |
+| Bio | `_pages/about.md`; `**phrase**` highlights a key phrase, and `{% paper KEY %}` prints a number linked to a paper in the list below, where `KEY` is its key in `papers.bib` |
 | Photo, position, affiliation | `_data/sidebar.yml` (photo goes in `assets/img/prof_pic.jpg`) |
 | Papers | `_bibliography/papers.bib` |
 | Talks | `_data/talks.yml` (slides go in `assets/pdf/talks/`) |

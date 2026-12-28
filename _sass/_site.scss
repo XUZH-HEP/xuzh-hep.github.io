@@ -15,6 +15,7 @@
   --rose: #a63d5e;
   --violet: #5c4aa3;
   --amber: #85560f;
+  --text-strong: #0a111d; // key phrases in the bio
   --author: #5a4ea3; // author lines
   --author-me: #35277f; // own name in them
   --global-bg-color: #dce1e9; // dim, to sit well beside the night sky
@@ -46,6 +47,7 @@ html[data-theme="dark"] {
   --rose: #b84a6d;
   --violet: #6c5abc;
   --amber: #946220;
+  --text-strong: #fff;
   --author: #aaa3e6;
   --author-me: #d9d5ff;
 }
@@ -336,10 +338,74 @@ h1.post-title,
 }
 
 // The home page starts with the bio; the name is already in the sidebar.
-.home-intro {
-  font-size: 21px;
-  line-height: 1.6;
-  text-wrap: pretty;
+.bio {
+  font-size: 17.5px;
+  font-weight: calc(var(--weight-text) + 20);
+  line-height: 1.7;
+
+  p {
+    max-width: 670px;
+    margin-bottom: 19px;
+    text-wrap: pretty;
+  }
+
+  // Key phrases, written as **phrase** in _pages/about.md
+  strong {
+    font-weight: calc(var(--weight-text) + 150);
+    color: var(--text-strong);
+  }
+
+  // Keeps names on one line
+  a[href*="/authors/"] {
+    white-space: nowrap;
+  }
+
+  .home-intro {
+    max-width: none;
+    margin-bottom: 23px;
+    font-size: 21px;
+    font-weight: var(--weight-text);
+    line-height: 1.6;
+  }
+}
+
+// Numbers such as [1] in the bio, and the same numbers in the list of papers
+.paper-ref {
+  white-space: nowrap;
+}
+
+.paper-number {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--global-text-color-light);
+}
+
+.publications [id] {
+  scroll-margin-top: 40px;
+}
+
+// Lights up the paper after a click on its number
+.publications li:has(:target) {
+  --lit: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
+  animation: lit 3s ease-out;
+}
+
+@keyframes lit {
+  0%,
+  40% {
+    background: var(--lit);
+    box-shadow:
+      -14px 0 0 var(--lit),
+      14px 0 0 var(--lit);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.paper-ref) {
+    scroll-behavior: smooth;
+  }
 }
 
 .visually-hidden {
@@ -626,7 +692,7 @@ blockquote {
     font-size: 32px;
   }
 
-  .home-intro {
+  .bio .home-intro {
     font-size: 19px;
   }
 }
@@ -637,9 +703,18 @@ blockquote {
   }
 
   .publications ol.bibliography li .abbr {
+    position: relative;
     max-width: 58px;
     padding-right: 0;
     margin-bottom: 6px;
+  }
+
+  // Beside the tag, which is above the title here
+  .paper-number {
+    position: absolute;
+    left: 100%;
+    top: 2px;
+    margin: 0 0 0 10px;
   }
 }
 

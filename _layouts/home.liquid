@@ -5,7 +5,7 @@ layout: default
   <h1 class="visually-hidden">{{ site.first_name }} {{ site.last_name }}</h1>
 
   <article>
-    {{ content }}
+    <div class="bio">{{ content }}</div>
 
     {% if page.announcements and page.announcements.enabled %}
       <h2>news</h2>

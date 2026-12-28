@@ -1,0 +1,19 @@
+{%- comment -%}
+  Line under the authors: "JHEP 12 (2026) 062", or "arXiv:2612.08191 [hep-th],
+  Dec 2026" before publication, followed by the INSPIRE citation count.
+{%- endcomment -%}
+{%- if entry.journal and entry.volume and entry.pages -%}
+  {%- capture entrytype -%}{{ entrytype }} {{ entry.volume }} ({{ entry.year }}) {{ entry.pages }}{%- endcapture -%}
+  {%- assign entryyear = '' -%}
+  {%- assign entrymonth = '' -%}
+{%- elsif entry.eprint and entry.journal == nil -%}
+  {%- capture entrytype -%}arXiv:{{ entry.eprint }}{% if entry.primaryclass %} [{{ entry.primaryclass }}]{% endif %},{{ entrymonth }}{{ entryyear }}{%- endcapture -%}
+  {%- assign entryyear = '' -%}
+  {%- assign entrymonth = '' -%}
+{%- endif -%}
+{%- if entry.inspirehep_id -%}
+  {%- capture cited -%}{% inspirehep_citations entry.inspirehep_id %}{%- endcapture -%}
+  {%- if cited != 'N/A' and cited != '0' -%}
+    {%- capture entrytype -%}{{ entrytype }} · <a href="https://inspirehep.net/literature/{{ entry.inspirehep_id }}">{{ cited }} citation{% if cited != '1' %}s{% endif %}</a>{%- endcapture -%}
+  {%- endif -%}
+{%- endif -%}

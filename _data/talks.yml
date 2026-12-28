@@ -1,0 +1,23 @@
+# One block per talk. The page sorts them by date, newest first.
+# abbr: the label on the left; a link for it can be added in _data/venues.yml.
+# slides: a file under assets/ or a full link. event_url and arxiv are optional.
+
+- title: The Extra-dimensional Origins of the Chemical Potential at the Cosmological Collider
+  abbr: Pheno
+  event: Phenomenology 2026 Symposium
+  location: University of Pittsburgh
+  date: 2026-05-11
+  type: Parallel talk
+  slides: /assets/pdf/talks/pheno-2026.pdf
+  event_url: https://indico.global/event/16413/contributions/153815/
+  arxiv: "2608.00158"
+
+- title: The One-loop Scalar Chemical Potential at the Cosmological Collider
+  abbr: Pheno
+  event: Phenomenology 2025 Symposium
+  location: University of Pittsburgh
+  date: 2025-05-19
+  type: Parallel talk
+  slides: /assets/pdf/talks/pheno-2025.pdf
+  event_url: https://indico.global/event/812/contributions/126441/
+  arxiv: "2507.22978"

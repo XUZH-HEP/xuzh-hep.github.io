@@ -1,0 +1,45 @@
+{%- comment -%}
+  Replaces the theme's top bar with a sidebar. On phones it becomes a banner at
+  the top. Text and photo come from _data/sidebar.yml, the artwork from
+  assets/js/bulk.js (live) and assets/bulk (still).
+{%- endcomment -%}
+{%- assign me = site.data.sidebar -%}
+<header class="rail">
+  <canvas class="rail-bulk" id="bulk" aria-hidden="true"></canvas>
+
+  <div class="rail-id">
+    {% if me.photo %}<img src="{{ me.photo | relative_url }}" alt="Portrait of {{ site.first_name }} {{ site.last_name }}">{% endif %}
+    <div>
+      <a class="rail-name" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
+      {% comment %} Each part up to a comma stays on one line when it fits. {% endcomment %}
+      <p><span>{{ me.role | replace: ', ', ',</span> <span>' }}</span><br><span>{{ me.affiliation | replace: ', ', ',</span> <span>' }}</span></p>
+    </div>
+  </div>
+
+  <nav class="rail-nav" aria-label="Main">
+    <a href="{{ '/' | relative_url }}"{% if page.permalink == '/' %} aria-current="page"{% endif %}>about</a>
+    {% assign sorted_pages = site.pages | sort: 'nav_order' %}
+    {% for p in sorted_pages %}
+      {% if p.nav and p.autogen == nil %}
+        {% assign link = p.permalink | default: p.url %}
+        <a href="{{ link | relative_url }}"{% if page.url contains link %} aria-current="page"{% endif %}>{{ p.title }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+
+  <div class="rail-tools">
+    {% if site.search_enabled %}
+      <button id="search-toggle" type="button" aria-label="Search (Ctrl K)" title="Search (Ctrl K)"><i class="fa-solid fa-magnifying-glass"></i></button>
+    {% endif %}
+    {% if site.enable_darkmode %}
+      <button id="light-toggle" type="button" aria-label="Change color theme" title="Change color theme">
+        <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+        <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+        <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+      </button>
+    {% endif %}
+    <button id="bulk-toggle" type="button" hidden aria-label="Pause the background" title="Pause the background"><i class="fa-solid fa-pause"></i></button>
+    <div class="rail-social">{% social_links %}</div>
+  </div>
+  <script src="{{ '/assets/js/bulk.js' | relative_url | bust_file_cache }}"></script>
+</header>

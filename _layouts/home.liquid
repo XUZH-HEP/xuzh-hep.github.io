@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<div class="post">
+  <h1 class="visually-hidden">{{ site.first_name }} {{ site.last_name }}</h1>
+
+  <article>
+    {{ content }}
+
+    {% if page.announcements and page.announcements.enabled %}
+      <h2>news</h2>
+      {% include news.liquid limit=true %}
+    {% endif %}
+
+    {% if page.latest_posts and page.latest_posts.enabled %}
+      <h2>latest posts</h2>
+      {% include latest_posts.liquid %}
+    {% endif %}
+
+    {% if page.selected_papers %}
+      <h2>selected publications</h2>
+      {% include selected_papers.liquid %}
+      <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+    {% endif %}
+  </article>
+</div>

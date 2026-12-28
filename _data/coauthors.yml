@@ -1,0 +1,12 @@
+# Links on co-author names. The key is the last name in lower case.
+"bodas":
+  - firstname: ["Arushi", "A."]
+    url: https://inspirehep.net/authors/1827001
+
+"broadberry":
+  - firstname: ["Edward", "E."]
+    url: https://inspirehep.net/authors/2817618
+
+"sundrum":
+  - firstname: ["Raman", "R."]
+    url: https://inspirehep.net/authors/987128

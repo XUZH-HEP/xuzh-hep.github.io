@@ -1,0 +1,6 @@
+# Links on the labels next to papers, matched by abbr in papers.bib and talks.yml
+"JHEP":
+  url: https://link.springer.com/journal/13130
+
+"arXiv":
+  url: https://arxiv.org

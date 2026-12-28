@@ -10,7 +10,7 @@ short_name: Z.X. # your name in author lists; delete this line to show it in ful
 contact_note:
 description: Zhaohui Xu, graduate student at the University of Maryland working on cosmology, particle physics and quantum field theory.
 footer_text: >
-  Released under the <a href="https://github.com/XUZH-HEP/xuzh-hep.github.io/blob/main/LICENSE" target="_blank">MIT License</a>.
+  The code of this site is released under the <a href="https://github.com/XUZH-HEP/xuzh-hep.github.io/blob/main/LICENSE" target="_blank">MIT License</a>, which does not cover personal content such as my bio, photo, CV and slides.
   Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and the <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a> theme, also MIT licensed.
 keywords: Zhaohui Xu, high-energy physics, cosmology, quantum field theory, cosmological collider # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)

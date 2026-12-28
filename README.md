@@ -62,4 +62,8 @@ Then open http://localhost:4000. The page rebuilds when you save a file; changes
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site into the `gh-pages` branch. INSPIRE citation counts are updated on each build.
 
-The site is released under the MIT License (`LICENSE`). It is built on the al-folio template, which is also MIT licensed (`LICENSE-al-folio`).
+## License
+
+The code of this site is released under the MIT License (`LICENSE`). The license covers only the code. It does not cover personal content or personally identifiable information, such as my name, contact details, bio, photo, CV, talk slides and blog posts; please do not reuse these without my permission.
+
+The site is built on the al-folio template, which is also MIT licensed (`LICENSE-al-folio`).
